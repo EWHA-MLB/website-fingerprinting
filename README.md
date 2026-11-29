@@ -76,32 +76,69 @@ monitored 기록의 99.98%가 처음 14개 패킷(인덱스 0~13)의 방향 패�
 
 <br>
 
-## Getting Started
+## 실행 준비
+
+로컬에서는 Python 3.10 이상을 사용합니다. 저장소 안에서 Jupyter를 실행하세요.
 
 ```bash
 git clone https://github.com/EWHA-MLB/website-fingerprinting.git
 cd website-fingerprinting
-pip install -r requirements.txt
+python -m pip install -r requirements.txt notebook
+jupyter notebook
 ```
 
-노트북은 Google Colab CPU 런타임 또는 로컬 Jupyter에서 실행합니다. 첫 설정 셀이 저장소 루트를 찾아 모든 경로를 잡으므로 경로를 바꿀 필요가 없고, Colab에서 노트북만 열면 저장소를 자동으로 내려받습니다.
+Colab에서는 CPU 런타임을 선택합니다. 앙상블까지 실행할 때는 모델별 확률 파일을 **같은 저장소 폴더**에 모아야 합니다. LR, SVM, RF 노트북을 각각 다른 런타임에서 실행했다면 확률 파일을 아래 경로에 복사한 뒤 앙상블을 실행하세요.
 
-**데이터** — 특징 CSV와 분할 파일은 저장소에 포함되어 있어 바로 실행할 수 있습니다. 수업 제공 원본(`*.pkl`, `*.zip`)은 특징을 다시 추출할 때만 필요합니다([`data/README.md`](data/README.md)).
+| 입력 | 위치 |
+| --- | --- |
+| 기본 특징 110개 및 trim 조건 | [`features/기본 실험/`](features/기본%20실험/)의 `features_mon_trim*.csv`, `features_unmon10k_trim*.csv` |
+| 누적 흐름 100지점 비교 | [`cumul100_mon_trim0.csv`](features/기본%20실험/cumul100_mon_trim0.csv) |
+| 공통 학습·평가 분할과 CV fold | [`splits/`](splits/) |
+| Extra Credit split·join 특징 | [`data/extra/`](data/extra/) |
 
-### 실행 순서
+이 파일들은 저장소에 포함되어 있습니다. 원본 pkl·ZIP이 필요한 작업은 아래의 **선택 실행**에 정리했습니다.
 
-| 단계 | 노트북 | 비고 |
-| :---: | :--- | :--- |
-| 1 | `features/기본 실험/feature_extraction.ipynb` | 원본 pkl → 특징 CSV (생략 가능) |
-| 2 | `models/logistic_regression/01_lr_main.ipynb` | LR 필수 실험, 추가 실험, 실험 5 |
-| | `models/svm/MLB_SVM_results.ipynb` 외 | SVM 필수·추가 실험 |
-| | `models/random_forest/MLB_RF.ipynb` 외 | RF 필수·추가 실험 |
-| 3 | `ensemble/MLB_SVM_probability.ipynb` → `MLB_Experiment6_Ensemble.ipynb` | 실험 6. 2단계의 확률 파일 필요 |
-| 4 | `extra_credit/make_extra_split.ipynb` → 모델별 extra credit 노트북 | Extra credit |
+## 노트북 실행 순서
 
-모델별 노트북 목록과 실행 시간은 각 폴더의 README에 있습니다.
+각 노트북은 위에서 아래로 실행합니다. 모델별 실험은 서로 독립적으로 실행할 수 있고, 앙상블은 세 모델의 확률을 먼저 생성해야 합니다.
 
-<br>
+| 범위 | 순서 |
+| --- | --- |
+| LR | [`01_lr_main.ipynb`](models/logistic_regression/01_lr_main.ipynb). 초기 실험과 추가 비교, OOF·test 확률 생성 |
+| SVM | [최초 실험](models/svm/MLB_SVM_results.ipynb) → [특징 그룹 단독](models/svm/MLB_SVM_group_only_results.ipynb) → [실험 3·4·5](models/svm/MLB_SVM_exp345_results.ipynb). 실행 전 아래 SVM 경로 설정 확인 |
+| RF | [최초 실험](models/random_forest/MLB_RF.ipynb) → [실험 1](models/random_forest/MLB_RF_Experiment1.ipynb) → [실험 2](models/random_forest/MLB_RF_Experiment2.ipynb) → [실험 3·4·5](models/random_forest/MLB_RF_Experiment3_4_5.ipynb). [RF 실행 안내](models/random_forest/README.md) 참고 |
+| 앙상블 | LR 메인 → [SVM 확률 생성](ensemble/MLB_SVM_probability.ipynb) → RF 실험 3·4·5 → [앙상블 노트북](ensemble/MLB_Experiment6_Ensemble.ipynb) |
+| Extra Credit | 저장소에 있는 `splits/extra_split_seed42.csv`로 [LR](models/logistic_regression/02_lr_extra_credit.ipynb), [SVM](models/svm/MLB_SVM_extra.ipynb), [RF](models/random_forest/MLB_RF_ExtraCredit.ipynb) 실행. 모델별 설정은 [Extra Credit 실행 안내](extra_credit/README.md) 참고 |
+
+### SVM 경로 설정
+
+SVM 기본·추가 실험과 확률 생성 노트북의 기본값은 팀 Drive 경로입니다. 저장소 파일을 쓸 때는 0번 설정 셀에서 아래 경로를 지정하세요. `ROOT`에는 내려받은 저장소의 절대 경로를 넣고, 다음 셀에 `drive.mount()`가 있으면 Drive 연결 부분을 생략합니다.
+
+```python
+from pathlib import Path
+
+ROOT = Path("/path/to/website-fingerprinting")
+FEATURE_DIR = str(ROOT / "features" / "기본 실험")
+RESULT_DIR = str(ROOT / "results" / "svm")
+SPLIT_PATH = str(ROOT / "splits" / "split_seed42.csv")
+# SVM 확률 생성 노트북에서 사용
+FOLD_PATH = str(ROOT / "splits" / "cv_folds_seed42.csv")
+```
+
+### 앙상블 입력과 출력
+
+| 모델 | 먼저 생성할 확률 파일 |
+| --- | --- |
+| LR | `results/logistic_regression/lr_oof_{과제}.csv`, `lr_test_proba_{과제}.csv` |
+| SVM | `results/svm/svm_oof_{과제}.csv`, `svm_test_proba_{과제}.csv` |
+| RF | `results/random_forest/rf_oof_{과제}.npz`, `rf_test_proba_{과제}.npz` |
+
+과제 이름은 `closed`, `multi`, `binary`입니다. 확률 파일은 노트북 실행 시 생성됩니다. 앙상블 노트북의 입력 확인 표에서 세 모델의 파일이 모두 있는지 확인하세요. 조합별 결과와 이진 임계값 비교표는 `results/ensemble/`에 저장합니다. [앙상블 실행 안내](ensemble/README.md)
+
+### 선택 실행
+
+- **메인 특징 재추출:** `data/`에 수업 제공 pkl을 준비한 뒤 [특징 추출 노트북](features/기본%20실험/feature_extraction.ipynb)을 실행합니다. LR·RF의 원본 패킷 방향 보조 분석에도 pkl이 필요합니다.
+- **Extra Credit 특징·분할 재생성:** [원본 데이터 안내](data/README.md)에 따라 `data/extra_raw/`에 ZIP을 두고 [특징 추출 노트북](features/extra_credit/)을 실행합니다. 공통 분할을 확인하려면 [분할 생성 노트북](extra_credit/make_extra_split.ipynb)을 실행합니다.
 
 ## Repository Structure
 
