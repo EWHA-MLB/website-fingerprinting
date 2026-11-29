@@ -14,6 +14,14 @@
 - 출력: `results/ensemble/ensemble_{closed|multi|binary}.csv`, `ensemble_binary_threshold.csv`
 - 확률 파일은 커서 저장소에 올리지 않는다.
 
+## RF 확률 파일
+
+RF 노트북은 저장소의 `results/rf_experiments3_4_5_110features/runs/<RUN_ID>/` 아래에 확률을 저장한다. 앙상블 노트북 0번 셀의 `RF_RUN_ID`를 RF 노트북 마지막에 출력된 값으로 맞춘다.
+
+이전에 Drive에 저장한 결과가 있다면 기존 `runs/<RUN_ID>/`의 `closed_world/`, `open_multi/`, `open_binary/`에서 `oof_probabilities.npz`와 `test_probabilities.npz`를 실행 환경의 같은 상대 경로로 복사하면 재학습 없이 사용할 수 있다. PR #8에서 사용한 실행 ID는 `29c10470afbc6158f597ca2749dac781`이며, 앙상블의 기본값도 이 ID다.
+
+앙상블은 선택한 실행의 확률을 `results/ensemble/rf_converted/<RF_RUN_ID>/`에 CSV로 변환한다. 입력 확인 표에서 RF 행의 세 과제가 모두 `O`인지 확인한다.
+
 ## 결과 (test 정확도)
 
 | 구성 | Closed | 다중 | 이진 |

@@ -11,11 +11,12 @@
 
 ## 입력과 실행 순서
 
-- Google Colab CPU 런타임에서 Google Drive를 연결합니다. 위 표 순서로 각 실험을 확인할 수 있습니다.
+- 최초 실험 및 실험 1·2 노트북은 Google Colab CPU 런타임에서 Google Drive를 연결합니다. 위 표 순서로 각 실험을 확인할 수 있습니다.
 - 기본 Drive 경로는 `MyDrive/MLB-Project/`입니다. 노트북 설정 셀에서 경로를 확인하세요.
 - 특징: `feature/features_mon_trim0.csv`, `feature/features_unmon10k_trim0.csv`.
 - 공유 분할: `results/split_seed42.csv`. 저장소의 [공유 파일](../../splits/)을 사용합니다.
 - 추가 실험 2에는 `feature/cumul100_mon_trim0.csv`도 필요합니다.
+- 실험 3·4·5 노트북은 저장소의 `features/기본 실험/`과 `splits/split_seed42.csv`를 사용합니다. 확률은 `results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에 저장됩니다. 앙상블에서 같은 실행을 선택하는 방법은 [앙상블 안내](../../ensemble/README.md)를 참고하세요.
 - 공통 기준은 trim0·110개 특징(g6 50지점), seed 42, train 내부 층화 5-fold입니다. 추가 실험 2에서만 100지점 표현도 비교합니다.
 - RF에는 표준화·log 변환·상수 특징 제거를 적용하지 않습니다.
 - 입력 데이터는 저장소의 [데이터팀 파일](../../features/)과 [데이터 안내](../../data/README.md)를 참고하세요.
