@@ -1,0 +1,2 @@
+model,task,condition,version,features,n_train_rows,n_test_rows,n_test_visits,visit_acc,visit_macro_f1,row_acc,row_acc_empty_wrong,fit_sec,note,reference_elapsed_sec
+RF,closed_world,A,join_reference,110,15200,3800,3800,0.8255263157894737,0.8268795326133764,0.8255263157894737,0.8255263157894737,19.82338991299997,join 참고 평가; 기본 6조건과 별도; 일반만(A) 모델 재사용,0.11328058100002636

@@ -11,7 +11,7 @@ TrafficSliver(BWR)로 트래픽을 5개로 분할한 데이터에서 일반·분
 | 공통 분할 | `extra_credit/make_extra_split.ipynb` |
 | LR | `models/logistic_regression/02_lr_extra_credit.ipynb` |
 | SVM | `models/svm/MLB_SVM_extra.ipynb` |
-| RF | `models/random_forest/` (업로드 예정) |
+| RF | [MLB_RF_ExtraCredit.ipynb](../models/random_forest/MLB_RF_ExtraCredit.ipynb) |
 | 특징 추출 | `features/extra_credit/` |
 
 모델 노트북은 모델 폴더에 두고, 이 폴더에는 공통 분할 노트북과 실행 스크립트(`run_notebook.py`)만 둔다.
@@ -24,6 +24,20 @@ TrafficSliver(BWR)로 트래픽을 5개로 분할한 데이터에서 일반·분
 
 결과: `results/logistic_regression/extra_credit/ec_summary.csv` · 설명: `models/logistic_regression/README.md`
 
+## RF
+
+1. 저장소를 내려받고 CPU 런타임에서 [RF Extra Credit 노트북](../models/random_forest/MLB_RF_ExtraCredit.ipynb)을 위부터 실행한다. 로컬에서는 저장소 루트에서 `python -m pip install -r requirements.txt notebook`으로 환경을 준비한 뒤 `jupyter notebook`으로 연다.
+2. 저장소의 메인 특징, 공통 분할, `data/extra/`의 split CSV를 사용한다. 빈 split 제외 조건은 포함 파일에서 특징 110개가 모두 0인 행을 제거해 만든다.
+3. `RUN_JOIN_REFERENCE=True`이면 일반만(A) 모델로 별도 join 평가를 실행한다. 재실행 파일은 `results/random_forest/extra_credit/rerun/`에 저장한다.
+
+[제출 결과 요약](../results/random_forest/extra_credit/)은 기존 Colab 실행 결과다. 방문 정확도는 혼합(C)의 빈 split 제외 조건에서 **28.00%**, 별도 join 평가에서 **82.55%**였다. 요약 CSV는 노트북에 표시된 정밀도를 따르며, 재실행 결과는 계산한 정밀도로 저장한다.
+
+기존 실행의 환경은 Python 3.13, scikit-learn 1.6.1, NumPy 2.4.6, pandas 2.2.3이다. 결과를 비교할 때 이 패키지 버전을 사용한다.
+
+```bash
+python -m pip install -r requirements.txt notebook scikit-learn==1.6.1 numpy==2.4.6 pandas==2.2.3
+```
+
 ## SVM (`models/svm/MLB_SVM_extra.ipynb`)
 
 결과 보고서: `docs/reports/MLB_SVM_ExtraCredit.md` · 결과: `results/svm/extra_credit/`
@@ -34,7 +48,7 @@ TrafficSliver(BWR)로 트래픽을 5개로 분할한 데이터에서 일반·분
 
 | 파일 | 위치 | 비고 |
 | --- | --- | --- |
-| `features_extra_split_trim0.csv.gz` | `data/extra/` | Drive `feature/extra credit features/include_zero_row/full_trim0/`. 저장소에 올리지 않음 |
+| `features_extra_split_trim0.csv.gz` | `data/extra/` | 저장소에 포함된 빈 split 포함 특징 |
 | `features_extra_join_trim0.csv.gz` | `data/extra/` | 선택 (join 참고 평가) |
 | 메인 특징, 분할 파일 | `features/기본 실험/`, `splits/` | 저장소에 있음 |
 

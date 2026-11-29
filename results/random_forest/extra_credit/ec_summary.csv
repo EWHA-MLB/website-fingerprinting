@@ -1,0 +1,7 @@
+model,task,condition,version,features,n_train_rows,n_test_rows,n_test_visits,visit_acc,visit_macro_f1,row_acc,row_acc_empty_wrong,fit_sec,note
+RF,closed_world,A,exclude_zero_row,110,15200,17342,3800,0.021579,0.013133,0.014243,0.013000,19.823390,
+RF,closed_world,A,include_zero_row,110,15200,19000,3800,0.014737,0.006077,0.016579,0.016579,19.823390,
+RF,closed_world,B,exclude_zero_row,110,69696,17342,3800,0.270263,0.246208,0.109676,0.100105,86.191039,
+RF,closed_world,B,include_zero_row,110,76000,19000,3800,0.271842,0.246092,0.107526,0.107526,87.205406,
+RF,closed_world,C,exclude_zero_row,110,84896,17342,3800,0.280000,0.254733,0.112040,0.102263,107.266447,
+RF,closed_world,C,include_zero_row,110,91200,19000,3800,0.270000,0.241999,0.107316,0.107316,109.276688,
