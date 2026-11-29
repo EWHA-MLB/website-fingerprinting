@@ -18,4 +18,5 @@ results/logistic_regression/lr_pred_*.csv
 results/logistic_regression/lr_summary_partial.csv
 results/*/extra_credit/ec_test_proba_*.csv
 results/rf_experiments3_4_5_110features/runs/
-results/ensemble/rf_converted/
+results/random_forest/rf_oof_*.npz
+results/random_forest/rf_test_proba_*.npz

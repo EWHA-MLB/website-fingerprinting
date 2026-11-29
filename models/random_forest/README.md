@@ -23,9 +23,15 @@
 
 ## 앙상블용 RF 확률 파일
 
-실험 3·4·5 노트북은 `results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에 확률을 저장합니다. 앙상블에 사용할 실행 ID는 RF 노트북 마지막 셀에서 확인할 수 있습니다.
+실험 3·4·5 노트북은 `results/random_forest/`에 `rf_oof_{과제}.npz`와 `rf_test_proba_{과제}.npz`를 저장합니다. 다시 실행하면 같은 이름의 파일이 갱신됩니다. 실행별 결과와 캐시는 `results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에 보관합니다.
 
-Drive에 저장한 결과가 있으면 `MyDrive/MLB-Project/results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에서 기존 확률 파일을 저장소의 같은 상대 경로로 복사합니다. `closed_world/`, `open_multi/`, `open_binary/`의 `oof_probabilities.npz`와 `test_probabilities.npz`, 총 6개를 복사하면 재학습 없이 앙상블을 실행할 수 있습니다. PR #8에서 사용한 실행 ID는 `29c10470afbc6158f597ca2749dac781`입니다.
+기존 Drive 결과는 `MyDrive/MLB-Project/results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에서 같은 실행의 파일 6개를 아래 이름으로 복사하면 재학습 없이 사용할 수 있습니다.
+
+| 기존 과제 폴더 | `oof_probabilities.npz`의 새 이름 | `test_probabilities.npz`의 새 이름 |
+| --- | --- | --- |
+| `closed_world/` | `rf_oof_closed.npz` | `rf_test_proba_closed.npz` |
+| `open_multi/` | `rf_oof_multi.npz` | `rf_test_proba_multi.npz` |
+| `open_binary/` | `rf_oof_binary.npz` | `rf_test_proba_binary.npz` |
 
 ## 설정과 평가 구분
 
