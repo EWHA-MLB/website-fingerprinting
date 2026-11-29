@@ -1,0 +1,4 @@
+model,task,condition,version,features,n_train_rows,n_test_rows,n_test_visits,visit_acc,visit_macro_f1,row_acc,row_acc_empty_wrong,fit_sec,note,visit_acc_delta_vs_A
+RF,closed_world,A,include_zero_row,110,15200,19000,3800,0.014737,0.006077,0.016579,0.016579,19.823390,,0.000000
+RF,closed_world,B,include_zero_row,110,76000,19000,3800,0.271842,0.246092,0.107526,0.107526,87.205406,,0.257105
+RF,closed_world,C,include_zero_row,110,91200,19000,3800,0.270000,0.241999,0.107316,0.107316,109.276688,,0.255263

@@ -8,6 +8,7 @@
 | [MLB_RF_Experiment1.ipynb](MLB_RF_Experiment1.ipynb) | 전체 110개 및 g1~g6 단독 학습, 세 분류 과제 | [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) |
 | [MLB_RF_Experiment2.ipynb](MLB_RF_Experiment2.ipynb) | Closed-world의 g6 50/100지점 비교, train 내부 CV만 수행 | [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) |
 | [MLB_RF_Experiment3_4_5.ipynb](MLB_RF_Experiment3_4_5.ipynb) | RF 설정 검증, 선택 RF 최종 test 평가, OOF 임계값 선택·고정 test 평가 | [실험 3·4·5](../../docs/reports/MLB_RF_Experiment3_4_5.md) |
+| [MLB_RF_ExtraCredit.ipynb](MLB_RF_ExtraCredit.ipynb) | 분할 트래픽에서 일반·split·혼합 학습 비교 | [실행 안내와 결과](../../extra_credit/README.md#rf) |
 
 ## 입력과 실행 순서
 
@@ -17,6 +18,7 @@
 - 공유 분할: `results/split_seed42.csv`. 저장소의 [공유 파일](../../splits/)을 사용합니다.
 - 추가 실험 2에는 `feature/cumul100_mon_trim0.csv`도 필요합니다.
 - 실험 3·4·5 노트북은 저장소의 `features/기본 실험/`과 `splits/split_seed42.csv`를 사용합니다.
+- Extra Credit은 저장소의 특징 CSV와 공통 분할 파일로 실행합니다. [실행 안내](../../extra_credit/README.md#rf)를 참고하세요.
 - 공통 기준은 trim0·110개 특징(g6 50지점), seed 42, train 내부 층화 5-fold입니다. 추가 실험 2에서만 100지점 표현도 비교합니다.
 - RF에는 표준화·log 변환·상수 특징 제거를 적용하지 않습니다.
 - 입력 데이터는 저장소의 [데이터팀 파일](../../features/)과 [데이터 안내](../../data/README.md)를 참고하세요.

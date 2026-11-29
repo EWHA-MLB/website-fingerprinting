@@ -1,0 +1,4 @@
+condition,visit_acc_include,visit_acc_exclude,visit_acc_delta_exclude_minus_include,visit_macro_f1_include,visit_macro_f1_exclude,row_acc_empty_wrong_include,row_acc_empty_wrong_exclude,n_test_visits
+A,0.014737,0.021579,0.006842,0.006077,0.013133,0.016579,0.013000,3800
+B,0.271842,0.270263,-0.001579,0.246092,0.246208,0.107526,0.100105,3800
+C,0.270000,0.280000,0.010000,0.241999,0.254733,0.107316,0.102263,3800

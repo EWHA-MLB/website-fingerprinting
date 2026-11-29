@@ -5,6 +5,7 @@
 - [closed_world](closed_world/): Monitored 95개 사이트 구분
 - [open_binary](open_binary/): Monitored(1) / Unmonitored(-1)
 - [open_multi](open_multi/): 95개 사이트 + Unmonitored(-1), 96클래스
+- [extra_credit](extra_credit/): split 6조건 요약, 두 비교표와 별도 join 평가
 
 ## 출처와 정밀도
 
