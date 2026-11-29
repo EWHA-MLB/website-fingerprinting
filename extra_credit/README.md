@@ -55,12 +55,13 @@ EC_N_JOBS=5 EC_CLOSED_FRAC=0.3 EC_RUN_BINARY=0 \
 | `EC_OVO_JOBS` | 0 | 2 이상이면 Closed의 다중 클래스 SVC를 클래스 쌍(one-vs-one) 4,465개의 이진 SVC로 나눠 CPU 코어 여러 개로 학습한다. 기존 방식과 모델이 같다(3% 점검에서 지표·support vector 수·확률값 일치). `EC_GPU=1`이면 무시된다 |
 | `EC_SMOKE`, `EC_SMOKE_DIR` | 0 | 1이면 방문 3%로 코드 점검, 결과는 `EC_SMOKE_DIR`에 저장 |
 
-### 진행 상황 (2026-11-27)
+### 진행 상황 (2026-11-29)
 
-- 모든 조건 완료: Closed 110개·53개 A·B·C × 포함·제외, `B_full100` 참고, Open-world 이진 A·B·C × 포함·제외, join 참고 평가(`svm_ec_join_reference.csv`)
-- 실행 방법 (서버, 48코어 + RTX 2000 Ada). 스크립트와 로그는 `results/svm/extra_credit/logs/`
-  - Closed 53개 B·C: `EC_OVO_JOBS=24` (CPU, `nice 19`). 조건 하나에 학습 41~54분 + 예측 26~35분, 4개 합쳐 약 5.4시간
-  - 이진: `EC_GPU=1 EC_RUN_BINARY=1` (GPU). 조건 하나에 학습 0.6~3.6분. 3% 점검에서 CPU와의 차이는 ROC-AUC 0.0001 수준
-  - Closed 110개와 53개 A는 이전 로컬 실행(CPU libsvm) 결과 그대로
-- GPU를 Closed에 쓰지 않은 이유: 53개 모델(C=2¹⁴)은 480행짜리 클래스 쌍 하나가 50만~180만 번 반복해야 수렴한다. 이 반복은 순차적이라 GPU에서 더 느리다 (쌍 하나에 CPU 0.3~1.5초, cuML GPU 4.8~12초).
-- 두 번째 실행(이진)이 노트북을 덮어써서 노트북의 Closed 53개 셀 출력은 `[skip]`으로 남아 있다. 학습 로그가 남은 판은 `results/svm/extra_credit/logs/MLB_SVM_extra_closed_run.ipynb`와 `closed_53.log`.
+- 모든 조건 완료. B·C는 학습 방문 30%(`condition = B, C`)와 100%(`B_full100, C_full100`) 둘 다 있다: Closed 110개·53개, Open-world 이진, join 참고 평가(`svm_ec_join_reference.csv`)
+- 서버(Threadripper PRO 5965WX 24코어 48스레드, RAM 251GB, RTX 2000 Ada) 실행 방법. 스크립트와 로그는 `results/svm/extra_credit/logs/`
+  - Closed: `EC_OVO_JOBS=24` (CPU, `nice 19`). 100% 기준 학습 110개 11~18분, 53개 3.5~4.4시간. 메모리 최대 13GB
+  - 이진: `EC_GPU=1 EC_RUN_BINARY=1` (GPU). 100% 기준 학습 34~48분
+  - 100%로 돌릴 때: `EC_CLOSED_FRAC=1` / `EC_BINARY_FRAC=1`. 일부만 돌릴 때: `EC_FEATSETS=g1g6_53`, `EC_CONDS=B,C`, `EC_RUN_JOIN=0` (`logs/run_full100.sh` 참고)
+  - Closed 110개 30%·B 포함 100%와 53개 A는 이전 로컬 실행(CPU libsvm) 결과 그대로
+- GPU를 Closed에 쓰지 않은 이유: 53개 모델(C=2¹⁴)은 클래스 쌍 하나가 수십만~수백만 번 반복해야 수렴한다. 이 반복은 순차적이라 GPU에서 더 느리다 (30% 기준 쌍 하나에 CPU 0.3~1.5초, cuML GPU 4.8~12초).
+- 저장소의 노트북 출력은 이진 30% 실행 때의 것이다. 실행별 출력이 남은 노트북 사본은 `results/svm/extra_credit/logs/MLB_SVM_extra_*.ipynb`.

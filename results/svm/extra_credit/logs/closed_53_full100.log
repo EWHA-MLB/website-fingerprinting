@@ -1,0 +1,96 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+cell 2 done in 0s
+ROOT: /home2/fedit-home/website-fingerprinting
+RESULT_DIR: /home2/fedit-home/website-fingerprinting/results/svm/extra_credit
+USE_GPU=False, OVO_JOBS=24, N_JOBS=5, CLOSED_TRAIN_FRAC=1.0, RUN_BINARY=False, BINARY_TRAIN_FRAC=0.3, SMOKE=False
+
+cell 3 done in 3s
+one-vs-one 병렬 24 jobs, N_JOBS=1
+
+sklearn 1.9.1
+
+cell 5 done in 7s
+status         empty      ok     All
+dataset split                       
+mon     test    1658   17342   19000
+        train   6304   69696   76000
+unmon   test    1692   16693   18385
+        train   8261   68354   76615
+All            17915  172085  190000
+
+방문 수: {'test': 7477, 'train': 30523}
+
+cell 7 done in 0s
+메인 test인데 extra train인 방문: 107 (extra test 평가에는 영향 없음)
+split     test  train
+dataset              
+mon       3800  15200
+unmon10k  2000   8000
+
+e `newframe = frame.copy()`
+  main["split"] = main.record_id.map(dict(zip(msp.record_id, msp.split)))
+/tmp/ipykernel_2459433/3385035882.py:15: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  main["source_group_id"] = gid.astype(str)
+/tmp/ipykernel_2459433/3385035882.py:25: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  main["fold"] = main.fold_ex.astype(int)
+/tmp/ipykernel_2459433/3385035882.py:26: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  main["variant"], main["status"], main["is_empty"] = "main", "ok", False
+/tmp/ipykernel_2459433/3385035882.py:26: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  main["variant"], main["status"], main["is_empty"] = "main", "ok", False
+/tmp/ipykernel_2459433/3385035882.py:26: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  main["variant"], main["status"], main["is_empty"] = "main", "ok", False
+
+cell 8 done in 0s
+cell 10 done in 0s
+cell 11 done in 0s
+cell 12 done in 0s
+cell 14 done in 0s
+조건 B(포함) 소요: 0.0 min
+
+cell 15 done in 57083s
+[fit] closed B g1g6_53 train=include: 76,000 rows / 15,200 visits ...
+
+      fit 264.8 min, support vectors 75,972
+
+  → include: visit_acc 0.0518 | visit_F1 0.0251 | row_acc 0.0315 | row_acc_empty_wrong 0.0268 | test rows 19,000
+
+[fit] closed B g1g6_53 train=exclude: 69,696 rows / 15,200 visits ...
+
+      fit 208.2 min, support vectors 69,669
+
+  → exclude: visit_acc 0.0574 | visit_F1 0.0308 | row_acc 0.0289 | row_acc_empty_wrong 0.0264 | test rows 17,342
+
+[fit] closed C g1g6_53 train=include: 91,200 rows / 15,200 visits ...
+
+      fit 237.6 min, support vectors 87,241
+
+  → include: visit_acc 0.0576 | visit_F1 0.0326 | row_acc 0.0343 | row_acc_empty_wrong 0.0296 | test rows 19,000
+
+[fit] closed C g1g6_53 train=exclude: 84,896 rows / 15,200 visits ...
+
+      fit 229.2 min, support vectors 80,907
+
+  → exclude: visit_acc 0.0668 | visit_F1 0.0408 | row_acc 0.0321 | row_acc_empty_wrong 0.0293 | test rows 17,342
+
+cell 17 done in 0s
+RUN_BINARY=False → 이진 과제 건너뜀
+
+cell 19 done in 0s
+EC_RUN_JOIN=0 → join 참고 평가 건너뜀
+
+cell 21 done in 0s
+         -4      42591            9157         0.3          3.7     0.7024     0.4596           0.6123         0.6769        0.6746                   0.5082
+binary         C exclude      110      3         -4      38530            9157         0.3          3.1     0.7384     0.4849           0.6115         0.6906        0.6911                   0.5082
+binary B_full100 include      110      3         -4     128260           30523         1.0         11.8     0.6689     0.3930           0.6376         0.6915        0.6870                   0.5082
+binary B_full100 exclude      110      3         -4     115391           30523         1.0         10.3     0.7266     0.4183           0.6422         0.7138        0.7161                   0.5082
+binary C_full100 include      110      3         -4     137669           30523         1.0         13.2     0.7137     0.4368           0.6281         0.6981        0.6949                   0.5082
+binary C_full100 exclude      110      3         -4     124738           30523         1.0         10.0     0.7521     0.4501           0.6333         0.7211        0.7228                   0.5082
+closed B_full100 include  g1g6_53     14         -2      75972           15200         1.0        163.7        NaN        NaN              NaN            NaN           NaN                      NaN
+closed B_full100 exclude  g1g6_53     14         -2      69669           15200         1.0        148.8        NaN        NaN              NaN            NaN           NaN                      NaN
+closed C_full100 include  g1g6_53     14         -2      87241           15200         1.0        171.9        NaN        NaN              NaN            NaN           NaN                      NaN
+closed C_full100 exclude  g1g6_53     14         -2      80907           15200         1.0        197.9        NaN        NaN              NaN            NaN           NaN                      NaN
+
+메인 Closed-world test 정확도 (비교 기준): SVM 110개 0.8521 / SVM g1+g6 0.8650
+
+ALL DONE
+FINISHED
