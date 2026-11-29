@@ -21,3 +21,6 @@ results/rf_experiments3_4_5_110features/runs/
 results/random_forest/rf_oof_*.npz
 results/random_forest/rf_test_proba_*.npz
 results/random_forest/extra_credit/rerun/
+results/random_forest_50points_required/
+results/rf_experiment1_group_only/
+results/rf_experiment2_cumul_resolution/
