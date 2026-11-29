@@ -96,7 +96,7 @@ Colab에서는 CPU 런타임을 선택합니다. 앙상블까지 실행할 때�
 | 공통 학습·평가 분할과 CV fold | [`splits/`](splits/) |
 | Extra Credit split·join 특징 | [`data/extra/`](data/extra/) |
 
-이 파일들은 저장소에 포함되어 있습니다. 원본 pkl·ZIP이 필요한 작업은 아래의 **선택 실행**에 정리했습니다.
+LR, SVM, RF는 내려받은 저장소에 포함된 특징 CSV와 분할 파일을 사용합니다. 일반 실험의 공통 학습·평가 분할은 `splits/split_seed42.csv`이며, LR·SVM 확률 생성에는 `splits/cv_folds_seed42.csv`를 사용합니다. 원본 pkl·ZIP이 필요한 작업은 아래의 **선택 실행**에 정리했습니다.
 
 ## 노트북 실행 순서
 
@@ -105,25 +105,10 @@ Colab에서는 CPU 런타임을 선택합니다. 앙상블까지 실행할 때�
 | 범위 | 순서 |
 | --- | --- |
 | LR | [`01_lr_main.ipynb`](models/logistic_regression/01_lr_main.ipynb). 초기 실험과 추가 비교, OOF·test 확률 생성 |
-| SVM | [최초 실험](models/svm/MLB_SVM_results.ipynb) → [특징 그룹 단독](models/svm/MLB_SVM_group_only_results.ipynb) → [실험 3·4·5](models/svm/MLB_SVM_exp345_results.ipynb). 실행 전 아래 SVM 경로 설정 확인 |
+| SVM | [최초 실험](models/svm/MLB_SVM_results.ipynb) → [특징 그룹 단독](models/svm/MLB_SVM_group_only_results.ipynb) → [실험 3·4·5](models/svm/MLB_SVM_exp345_results.ipynb) |
 | RF | [최초 실험](models/random_forest/MLB_RF.ipynb) → [실험 1](models/random_forest/MLB_RF_Experiment1.ipynb) → [실험 2](models/random_forest/MLB_RF_Experiment2.ipynb) → [실험 3·4·5](models/random_forest/MLB_RF_Experiment3_4_5.ipynb). [RF 실행 안내](models/random_forest/README.md) 참고 |
 | 앙상블 | LR 메인 → [SVM 확률 생성](ensemble/MLB_SVM_probability.ipynb) → RF 실험 3·4·5 → [앙상블 노트북](ensemble/MLB_Experiment6_Ensemble.ipynb) |
 | Extra Credit | 저장소에 있는 `splits/extra_split_seed42.csv`로 [LR](models/logistic_regression/02_lr_extra_credit.ipynb), [SVM](models/svm/MLB_SVM_extra.ipynb), [RF](models/random_forest/MLB_RF_ExtraCredit.ipynb) 실행. 모델별 설정은 [Extra Credit 실행 안내](extra_credit/README.md) 참고 |
-
-### SVM 경로 설정
-
-SVM 기본·추가 실험과 확률 생성 노트북의 기본값은 팀 Drive 경로입니다. 저장소 파일을 쓸 때는 0번 설정 셀에서 아래 경로를 지정하세요. `ROOT`에는 내려받은 저장소의 절대 경로를 넣고, 다음 셀에 `drive.mount()`가 있으면 Drive 연결 부분을 생략합니다.
-
-```python
-from pathlib import Path
-
-ROOT = Path("/path/to/website-fingerprinting")
-FEATURE_DIR = str(ROOT / "features" / "기본 실험")
-RESULT_DIR = str(ROOT / "results" / "svm")
-SPLIT_PATH = str(ROOT / "splits" / "split_seed42.csv")
-# SVM 확률 생성 노트북에서 사용
-FOLD_PATH = str(ROOT / "splits" / "cv_folds_seed42.csv")
-```
 
 ### 앙상블 입력과 출력
 
