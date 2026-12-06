@@ -1,7 +1,5 @@
 # RF 추가 실험 1·2 결과
 
-> 출처: [노션 실험 보고서](https://app.notion.com/p/41f949b98812801ba7bed481caec54fd)
->
 > 실행 출력 포함 노트북: [MLB_RF_Experiment1.ipynb](../../models/random_forest/MLB_RF_Experiment1.ipynb) · [MLB_RF_Experiment2.ipynb](../../models/random_forest/MLB_RF_Experiment2.ipynb)
 
 Random Forest(RF) 추가 실험 1(Feature Group별 단독 학습)과 실험 2(누적 흐름 g6의 50·100지점 비교)를 수행했습니다. 실험 1은 Closed-world와 Open-world 다중 분류를 주 결과로, Open-world 이진 분류를 보조 결과로 정리합니다. **실험 2는 monitored trim0의 Closed-world에서만**, 동일한 분할·5-fold·고정 RF 설정으로 전체 특징 110↔160개와 g1+g6 53↔103개를 비교했습니다. 실험 2는 **학습 데이터 내부 CV만 평가했으며 test 결과는 포함하지 않습니다.**

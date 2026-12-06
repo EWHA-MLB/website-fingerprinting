@@ -1,6 +1,6 @@
 # Logistic Regression 실험 결과
 
-> 실행 출력 포함 노트북: [01_lr_main.ipynb](../../models/logistic_regression/01_lr_main.ipynb), [02_lr_extra_credit.ipynb](../../models/logistic_regression/02_lr_extra_credit.ipynb)
+> 실행 출력 포함 노트북: [MLB_LR.ipynb](../../models/logistic_regression/MLB_LR.ipynb), [MLB_LR_ExtraCredit.ipynb](../../models/logistic_regression/MLB_LR_ExtraCredit.ipynb)
 >
 > 결과 파일: [`results/logistic_regression/`](../../results/logistic_regression/)
 
