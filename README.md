@@ -14,7 +14,7 @@
 
 <br>
 
-## 📌 한눈에 보기
+## 📌 Overview
 
 | | |
 | :--- | :--- |
@@ -24,11 +24,11 @@
 | **최고 성능** | 95개 사이트 식별 **88.8%** (SVM + RF 앙상블) |
 
 > [!NOTE]
-> **데이터의 수집 흔적을 발견했습니다.** 7번째 패킷 방향 하나로 monitored와 unmonitored가 99.99% 구분됩니다. 그래서 Open-world 결과는 모델 간 비교로만 해석합니다. 아래 결과의 "데이터의 수집 흔적"을 펼쳐 보세요.
+> **데이터의 수집 흔적을 발견했습니다.** 7번째 패킷 방향 하나로 monitored와 unmonitored가 99.99% 구분됩니다. 그래서 Open-world 결과는 모델 간 비교로만 해석합니다. Results의 "데이터의 수집 흔적"을 펼쳐 보세요.
 
 <br>
 
-## 📊 결과
+## 📊 Results
 
 최종 평가 데이터의 정확도입니다.
 
@@ -77,14 +77,16 @@
 
 <br>
 
-## 🚀 실행 방법
+## 🚀 How to Run
 
-> [!TIP]
+> [!NOTE]
 > 노트북을 열고 **위에서 아래로 모두 실행**하면 됩니다. 경로 수정이나 Google Drive 연결은 필요 없습니다. 첫 셀이 저장소 위치를 찾아 경로를 자동으로 잡고, 데이터는 저장소에 모두 들어 있습니다.
 
-### 1️⃣ 환경 준비
+---
 
-**로컬 Jupyter** (전체 재현 권장)
+### Step 1. Setup
+
+**Option A. Local Jupyter** (전체 재현 권장)
 
 ```bash
 git clone https://github.com/EWHA-MLB/website-fingerprinting.git
@@ -95,29 +97,35 @@ jupyter notebook
 
 노트북을 열고 **Kernel → Restart & Run All**
 
-**Google Colab** (노트북 하나씩)
+**Option B. Google Colab** (노트북 하나씩)
 
 1. **파일 → 노트북 열기 → GitHub** 탭
 2. `EWHA-MLB/website-fingerprinting` 입력 후 노트북 선택
 3. **런타임 → 런타임 유형 변경 → CPU**
 4. **런타임 → 모두 실행**
 
-### 2️⃣ 실행 순서
+---
 
-| 단계 | 노트북 |
-| :---: | :--- |
-| **① LR** | [필수·추가 실험](models/logistic_regression/MLB_LR.ipynb) |
-| **① SVM** | [필수 실험](models/svm/MLB_SVM_results.ipynb) → [특징 그룹 단독](models/svm/MLB_SVM_group_only_results.ipynb) → [실험 3·4·5](models/svm/MLB_SVM_exp345_results.ipynb) |
-| **① RF** | [필수 실험](models/random_forest/MLB_RF.ipynb) → [실험 1](models/random_forest/MLB_RF_Experiment1.ipynb) → [실험 2](models/random_forest/MLB_RF_Experiment2.ipynb) → [실험 3·4·5](models/random_forest/MLB_RF_Experiment3_4_5.ipynb) |
-| **② 앙상블** | [SVM 확률](ensemble/MLB_SVM_probability.ipynb) → [앙상블](ensemble/MLB_Experiment6_Ensemble.ipynb) |
-| **③ Extra credit** | [LR](models/logistic_regression/MLB_LR_ExtraCredit.ipynb) · [SVM](models/svm/MLB_SVM_extra.ipynb) · [RF](models/random_forest/MLB_RF_ExtraCredit.ipynb) |
+### Step 2. Run Notebooks
+
+| 모델 | 노트북 (왼쪽부터 순서대로) |
+| :--- | :--- |
+| **LR** | [필수·추가 실험](models/logistic_regression/MLB_LR.ipynb) |
+| **SVM** | [필수 실험](models/svm/MLB_SVM_results.ipynb) → [특징 그룹 단독](models/svm/MLB_SVM_group_only_results.ipynb) → [실험 3·4·5](models/svm/MLB_SVM_exp345_results.ipynb) |
+| **RF** | [필수 실험](models/random_forest/MLB_RF.ipynb) → [실험 1](models/random_forest/MLB_RF_Experiment1.ipynb) → [실험 2](models/random_forest/MLB_RF_Experiment2.ipynb) → [실험 3·4·5](models/random_forest/MLB_RF_Experiment3_4_5.ipynb) |
+| **Ensemble** | [SVM 확률](ensemble/MLB_SVM_probability.ipynb) → [앙상블](ensemble/MLB_Experiment6_Ensemble.ipynb) |
+| **Extra credit** | [LR](models/logistic_regression/MLB_LR_ExtraCredit.ipynb) · [SVM](models/svm/MLB_SVM_extra.ipynb) · [RF](models/random_forest/MLB_RF_ExtraCredit.ipynb) |
 
 결과는 `results/{모델}/`에 저장됩니다.
 
-> [!IMPORTANT]
-> **② 앙상블은 ①을 먼저 실행해야 합니다.** ①이 만드는 확률 파일은 용량이 커서 저장소에 없습니다. Colab은 노트북마다 런타임이 따로라, ②는 로컬 Jupyter에서 실행하는 것이 편합니다.
+> [!NOTE]
+> **Ensemble은 LR·SVM·RF 노트북을 먼저 실행해야 합니다.** 앞 노트북이 만드는 확률 파일은 용량이 커서 저장소에 없습니다. Colab은 노트북마다 런타임이 따로라, Ensemble은 로컬 Jupyter에서 실행하는 것이 편합니다.
+>
+> 나머지(LR·SVM·RF·Extra credit)는 서로 독립적이라 어떤 순서로 실행해도 됩니다.
 
-### 3️⃣ 알아둘 점
+---
+
+### Step 3. Notes
 
 | | |
 | :--- | :--- |
@@ -126,11 +134,15 @@ jupyter notebook
 | **시드** | 분할·교차검증·모델 모두 42 |
 | **오류** | "저장소 안에서 실행해야 한다" → 저장소 전체를 clone한 뒤 실행 |
 
-> [!WARNING]
-> **SVM Extra credit**은 Linux·macOS 로컬이나 서버에서 실행합니다 (Windows·Colab 미지원). 위 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과입니다. → [실행 명령](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)
+> [!NOTE]
+> **SVM Extra credit**은 Linux·macOS 로컬이나 서버에서 실행합니다 (Windows·Colab 미지원). Results 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과입니다. → [실행 명령](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)
+
+---
+
+### Optional. Rebuild from Raw Data
 
 <details>
-<summary><b>원본 데이터부터 다시 만들기 (선택)</b></summary>
+<summary><b>원본 데이터부터 다시 만들기 (펼치기)</b></summary>
 <br>
 
 특징 CSV와 분할 파일이 저장소에 있으므로, 이 단계 없이도 모든 실험을 실행할 수 있습니다.
@@ -147,9 +159,9 @@ jupyter notebook
 
 <br>
 
-## 🧪 실험 구성
+## 🧪 Experimental Setup
 
-**과제**
+**Tasks**
 
 | 과제 | 설명 | 클래스 |
 | :--- | :--- | :---: |
@@ -157,7 +169,7 @@ jupyter notebook
 | Open-world 이진 | 관심 사이트(monitored)인지 아닌지 | 2 |
 | Open-world 다중 | 95개 사이트 + 관심 밖(unmonitored) | 96 |
 
-**특징 110개**
+**Features (110)**
 
 | 그룹 | g1 총량 | g2 송신 위치·구간 | g3 버스트 | g4 초반·후반 방향 | g5 시간 | g6 누적 흐름 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -165,7 +177,7 @@ jupyter notebook
 
 정의: [`features/공통 규칙 문서 정의.md`](features/공통%20규칙%20문서%20정의.md)
 
-**설정**
+**Settings**
 
 - **분할**: 학습 80 : 평가 20, 세 모델이 같은 파일 사용 ([`splits/`](splits/))
 - **튜닝**: 학습 데이터 안의 5-fold 교차검증으로만 선택
@@ -174,7 +186,7 @@ jupyter notebook
 
 <br>
 
-## 📁 폴더 구조
+## 📁 Repository Structure
 
 ```
 ├── data/            원본 데이터 위치, extra credit 특징
@@ -189,7 +201,7 @@ jupyter notebook
 
 <br>
 
-## 👥 팀
+## 👥 Team
 
 | <img src="https://github.com/mirikim404.png" width="80"> | <img src="https://github.com/jasmin0202.png" width="80"> | <img src="https://github.com/arky02.png" width="80"> | <img src="https://github.com/Yangyoonseo27.png" width="80"> | <img src="https://github.com/kimyujin8575.png" width="80"> | <img src="https://github.com/angmang24.png" width="80"> |
 | :---: | :---: | :---: | :---: | :---: | :---: |
