@@ -1,24 +1,31 @@
-# RF 실험 결과
+# Results · Random Forest
 
-요약 CSV를 과제별로 구분했습니다. 큰 예측·확률 파일, 모델 객체, 학습 캐시와 원본 데이터는 이 폴더에 포함하지 않습니다.
+RF 노트북의 결과 요약 CSV입니다. 과제별 폴더로 나눴습니다.
 
-- [closed_world](closed_world/): Monitored 95개 사이트 구분
-- [open_binary](open_binary/): Monitored(1) / Unmonitored(-1)
-- [open_multi](open_multi/): 95개 사이트 + Unmonitored(-1), 96클래스
-- [extra_credit](extra_credit/): split 6조건 요약, 두 비교표와 별도 join 평가
+| 폴더 | 과제 |
+| :--- | :--- |
+| [`closed_world/`](closed_world/) | monitored 95개 사이트 구분 |
+| [`open_binary/`](open_binary/) | monitored(1) / unmonitored(-1) |
+| [`open_multi/`](open_multi/) | 95개 사이트 + unmonitored(-1), 96 클래스 |
+| [`extra_credit/`](extra_credit/) | 분할 트래픽 6조건 요약, 비교표, join 참고 평가 |
 
-## 출처와 정밀도
+> 큰 예측·확률 파일, 모델 객체, 학습 캐시는 포함하지 않았습니다.
 
-**CSV는 최종 노트북의 출력 표·로그에서 추출한 요약본입니다. Drive의 원본 CSV를 직접 복사한 것이 아닙니다.**
+## Key Results
 
-- 화면에 표시된 소수 자릿수를 유지했습니다. 전체 정밀도의 원본 CSV를 복원한 것으로 해석하지 않습니다.
-- 생략된 열(`...`) 및 잘린 경로·객체 열은 제외했습니다. 누락 값을 추정하지 않았으며 NaN은 빈 칸입니다. 깊이 제한 없음은 `None`으로 표시합니다.
-- CV/OOF와 test를 파일명으로 구분했습니다. 실험 2는 Closed-world CV만 수행했으므로 test 파일이 없습니다.
+| 과제 | 실험 4 정확도 | Macro-F1 |
+|---|---:|---:|
+| Closed-world | 0.8600 | 0.8594 |
+| Open-world 다중 | 0.8312 | 0.8244 |
+| Open-world 이진 | 0.9031 | 0.8888 |
 
-## 파일 이름
+- Open-world 다중에서 monitored 사이트 번호까지 맞힌 비율: 0.7503
+- 이진 임계값 0.73 (검증에서 FPR 5% 목표로 선택): test TPR 0.8145 · FPR 0.0430 · Precision 0.9730
 
-- `baseline_*`: 추가 실험 이전에 수행한 최초 RF 실험(`MLB_RF.ipynb`)의 결과입니다. 튜닝 결과와 참고 비교를 포함하며, RF 기본 설정만을 뜻하지 않습니다.
-- `experiment1`~`experiment5`: 각 추가 실험의 결과입니다.
+## Files
+
+- `baseline_*`: 필수 실험(`MLB_RF.ipynb`) 결과. 튜닝 결과와 참고 비교를 포함합니다.
+- `experiment1` ~ `experiment5`: 추가 실험 결과
 
 | 파일 | 내용 |
 |---|---|
@@ -38,17 +45,20 @@
 | `experiment5_oof.csv` | 이진 OOF에서 고른 임계값의 검증 성능 |
 | `experiment5_test.csv` | 같은 임계값을 고정 적용한 test 성능 |
 
-## 핵심 최종 test 결과
+## Source and Precision
 
-| 과제 | 실험 4 정확도 | Macro-F1 |
-|---|---:|---:|
-| Closed-world | 0.8600 | 0.8594 |
-| Open-world 다중 | 0.8312 | 0.8244 |
-| Open-world 이진 | 0.9031 | 0.8888 |
+> CSV는 노트북의 출력 표·로그에서 옮긴 요약본입니다. 원본 CSV를 그대로 복사한 것이 아닙니다.
 
-다중 분류의 실제 Monitored 사이트 번호 정답률은 0.7503입니다. 이진 FPR 5% 목표로 검증에서 고른 임계값 0.73의 test TPR/FPR/Precision은 0.81447/0.04300/0.97296입니다.
+- 화면에 표시된 소수 자릿수를 그대로 유지했습니다.
+- 생략된 열(`...`)과 잘린 경로·객체 열은 제외했습니다. 누락 값은 추정하지 않았고, NaN은 빈 칸입니다.
+- 깊이 제한 없음은 `None`으로 표시합니다.
+- CV·OOF와 test는 파일 이름으로 구분합니다. 실험 2는 CV만 수행해 test 파일이 없습니다.
 
-## 출력 근거
+<details>
+<summary><b>CSV별 노트북 출력 위치 (펼치기)</b></summary>
+<br>
+
+셀 번호는 노트북의 셀 순서(1부터)이고, 실행 번호와 다릅니다.
 
 셀 번호는 물리적 셀 순서(1부터)이며 코드 실행 번호와 다릅니다.
 
@@ -85,4 +95,6 @@
 | [open_binary/experiment5_oof.csv](open_binary/experiment5_oof.csv) | [MLB_RF_Experiment3_4_5.ipynb](../../models/random_forest/MLB_RF_Experiment3_4_5.ipynb) | cell 21: all five threshold rules, OOF selection data | 5 |
 | [open_binary/experiment5_test.csv](open_binary/experiment5_test.csv) | [MLB_RF_Experiment3_4_5.ipynb](../../models/random_forest/MLB_RF_Experiment3_4_5.ipynb) | cell 25: five fixed threshold rules on test | 5 |
 
-자세한 설정과 해석은 [실험 보고서](../../docs/reports/MLB_RF_Experiment3_4_5.md)를 참고하세요.
+</details>
+
+자세한 설정과 해석: [실험 3·4·5 보고서](../../docs/reports/MLB_RF_Experiment3_4_5.md)

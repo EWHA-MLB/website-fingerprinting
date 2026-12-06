@@ -1,51 +1,79 @@
 # Random Forest
 
-노트북에 저장된 출력은 기존 실행 기록입니다. 새 실행의 입력과 출력 경로는 아래의 실행 안내를 따릅니다.
+Random Forest 실험입니다. 공통 특징 110개(trim0)와 공통 분할을 씁니다.
 
-| 노트북 | 실험 내용 | 보고서 |
-|---|---|---|
-| [MLB_RF.ipynb](MLB_RF.ipynb) | 최초 필수 실험: Closed-world, Open-world 이진·다중, 튜닝·기본 RF 비교·특징 중요도·그룹 제거 | [최초 실험](../../docs/reports/MLB_RF.md) |
-| [MLB_RF_Experiment1.ipynb](MLB_RF_Experiment1.ipynb) | 전체 110개 및 g1~g6 단독 학습, 세 분류 과제 | [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) |
-| [MLB_RF_Experiment2.ipynb](MLB_RF_Experiment2.ipynb) | Closed-world의 g6 50/100지점 비교, train 내부 CV만 수행 | [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) |
-| [MLB_RF_Experiment3_4_5.ipynb](MLB_RF_Experiment3_4_5.ipynb) | RF 설정 검증, 선택 RF 최종 test 평가, OOF 임계값 선택·고정 test 평가 | [실험 3·4·5](../../docs/reports/MLB_RF_Experiment3_4_5.md) |
-| [MLB_RF_ExtraCredit.ipynb](MLB_RF_ExtraCredit.ipynb) | 분할 트래픽에서 일반·split·혼합 학습 비교 | [실행 안내와 결과](../../extra_credit/README.md#rf) |
+## Notebooks
 
-## 입력과 실행 순서
+| 노트북 | 내용 | 보고서 |
+| :--- | :--- | :--- |
+| [`MLB_RF.ipynb`](MLB_RF.ipynb) | 필수 실험 ①②③, 튜닝·기본 RF 비교, 특징 중요도, 그룹 제거 | [필수 실험](../../docs/reports/MLB_RF.md) |
+| [`MLB_RF_Experiment1.ipynb`](MLB_RF_Experiment1.ipynb) | 추가 실험 1: 전체 110개와 g1~g6 단독 학습 | [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) |
+| [`MLB_RF_Experiment2.ipynb`](MLB_RF_Experiment2.ipynb) | 추가 실험 2: 누적 흐름 50 vs 100지점 (Closed-world CV) | [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) |
+| [`MLB_RF_Experiment3_4_5.ipynb`](MLB_RF_Experiment3_4_5.ipynb) | 추가 실험 3·4·5: 설정 검증, 최종 test 평가, 이진 임계값 | [실험 3·4·5](../../docs/reports/MLB_RF_Experiment3_4_5.md) |
+| [`MLB_RF_ExtraCredit.ipynb`](MLB_RF_ExtraCredit.ipynb) | Extra credit: 일반·분할·혼합 학습 비교 | [실행 안내](../../extra_credit/README.md#rf) |
 
-- CPU에서 노트북을 위부터 실행합니다. 최초 실험과 실험 1·2·3·4·5는 저장소의 `features/기본 실험/`과 `splits/split_seed42.csv`를 읽습니다.
-- 최초 실험과 실험 1은 `features_mon_trim0.csv`, `features_unmon10k_trim0.csv`를 사용합니다. 실험 2는 monitored 특징과 `cumul100_mon_trim0.csv`를 사용합니다.
-- 최초 실험에서 `RUN_RAW_DIRECTION=True`를 선택하면 원본 monitored·unmonitored pkl을 `data/`에 추가해야 합니다. 기본 설정에서는 이 분석을 생략합니다.
-- 재실행 결과는 각각 `results/random_forest_50points_required/`, `results/rf_experiment1_group_only/`, `results/rf_experiment2_cumul_resolution/`에 저장합니다.
-- Extra Credit은 저장소의 특징 CSV와 공통 분할 파일로 실행합니다. [실행 안내](../../extra_credit/README.md#rf)를 참고하세요.
-- 공통 기준은 trim0·110개 특징(g6 50지점), seed 42, train 내부 층화 5-fold입니다. 추가 실험 2에서만 100지점 표현도 비교합니다.
-- RF에는 표준화·log 변환·상수 특징 제거를 적용하지 않습니다.
-- 입력 데이터는 저장소의 [데이터팀 파일](../../features/)과 [데이터 안내](../../data/README.md)를 참고하세요.
+> 노트북의 출력은 제출 당시 실행 기록입니다.
 
-## 앙상블용 RF 확률 파일
+## How to Run
 
-실험 3·4·5 노트북은 `results/random_forest/`에 `rf_oof_{과제}.npz`와 `rf_test_proba_{과제}.npz`를 저장합니다. 다시 실행하면 같은 이름의 파일이 갱신됩니다. 실행별 결과와 캐시는 `results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에 보관합니다.
+위 표 순서대로, 각 노트북을 CPU에서 위에서 아래로 실행합니다.
 
-기존 Drive 결과는 `MyDrive/MLB-Project/results/rf_experiments3_4_5_110features/runs/<RUN_ID>/`에서 같은 실행의 파일 6개를 아래 이름으로 복사하면 재학습 없이 사용할 수 있습니다.
+| 노트북 | 입력 | 출력 |
+| :--- | :--- | :--- |
+| 필수 실험, 실험 1 | `features_mon_trim0.csv`, `features_unmon10k_trim0.csv` | `results/random_forest_50points_required/`, `results/rf_experiment1_group_only/` |
+| 실험 2 | `features_mon_trim0.csv`, `cumul100_mon_trim0.csv` | `results/rf_experiment2_cumul_resolution/` |
+| 실험 3·4·5 | `features_mon_trim0.csv`, `features_unmon10k_trim0.csv` | `results/rf_experiments3_4_5_110features/`, 앙상블용 확률 |
 
-| 기존 과제 폴더 | `oof_probabilities.npz`의 새 이름 | `test_probabilities.npz`의 새 이름 |
-| --- | --- | --- |
+- 특징 파일 위치: [`features/기본 실험/`](../../features/기본%20실험/), 분할: [`splits/split_seed42.csv`](../../splits/split_seed42.csv)
+- 필수 실험에서 `RUN_RAW_DIRECTION=True`로 바꾸면 원본 pkl이 `data/`에 있어야 합니다. 기본값은 생략입니다.
+
+## Settings
+
+| 항목 | 설정 |
+| :--- | :--- |
+| 공통 기준 | trim0, 특징 110개(g6 50지점), seed 42, 학습 데이터 안의 층화 5-fold |
+| 전처리 | 없음 (표준화·log 변환·상수 특징 제거 안 함) |
+| 필수 실험·실험 1·2 | 트리 100개, 깊이 20, `max_features=sqrt`, 최소 리프 1 |
+| 실험 3 선택 | Closed: 트리 500개·깊이 20 / 다중·이진: 트리 100개·깊이 제한 없음 (나머지 sqrt·리프 1) |
+
+- 실험 4: CV로 고른 RF를 학습 데이터 전체로 학습한 뒤 test로 평가
+- 실험 5: OOF에서 임계값을 고른 뒤 test에 고정 적용 (test로 다시 고르지 않음)
+- 실험 2는 test 평가가 없습니다.
+- Open-world 결과는 수집 흔적의 영향을 고려해 해석합니다.
+
+<details>
+<summary><b>교차검증 fold 배정 (펼치기)</b></summary>
+<br>
+
+실험 3·4·5 노트북은 fold를 직접 만듭니다. 공유 분할과 특징 CSV로 재현해 비교한 결과, 세 과제 모두 공통 fold 파일(`splits/cv_folds_seed42.csv`)과 배정이 같았습니다. 노트북의 fold 번호 1~5는 공통 파일의 0~4에 대응합니다. 입력이나 행 순서가 바뀌면 배정을 다시 확인해야 합니다.
+
+</details>
+
+## Ensemble Probability Files
+
+실험 3·4·5 노트북은 `results/random_forest/`에 앙상블용 확률을 저장합니다.
+
+| 과제 | OOF | test |
+| :--- | :--- | :--- |
+| Closed-world | `rf_oof_closed.npz` | `rf_test_proba_closed.npz` |
+| Open-world 다중 | `rf_oof_multi.npz` | `rf_test_proba_multi.npz` |
+| Open-world 이진 | `rf_oof_binary.npz` | `rf_test_proba_binary.npz` |
+
+<details>
+<summary><b>기존 실행 결과로 확률 파일 만들기 (펼치기)</b></summary>
+<br>
+
+재학습 없이 기존 실행 결과(`rf_experiments3_4_5_110features/runs/<RUN_ID>/`)를 쓰려면, 과제 폴더의 두 파일을 위 표의 이름으로 복사합니다.
+
+| 기존 과제 폴더 | `oof_probabilities.npz` → | `test_probabilities.npz` → |
+| :--- | :--- | :--- |
 | `closed_world/` | `rf_oof_closed.npz` | `rf_test_proba_closed.npz` |
 | `open_multi/` | `rf_oof_multi.npz` | `rf_test_proba_multi.npz` |
 | `open_binary/` | `rf_oof_binary.npz` | `rf_test_proba_binary.npz` |
 
-## 설정과 평가 구분
+</details>
 
-- 최초 실험의 선택 RF 및 실험 1·2 고정 기준: 트리 100개, 깊이 20, 분기 특징 sqrt, 최소 리프 표본 1.
-- 실험 3에서 선택한 설정: Closed-world는 트리 500개·깊이 20, Open-world 다중·이진은 트리 100개·깊이 None. 나머지는 sqrt·리프 1입니다.
-- 실험 4는 CV로 선택한 RF를 train 전체로 학습한 뒤 test로 평가합니다.
-- 실험 5는 OOF에서 임계값을 선택한 뒤 test에 고정 적용합니다. test 결과로 재선택하지 않습니다.
-- 실험 2에는 test 평가가 없습니다.
-- 실험 3·4·5 노트북은 fold를 자체 생성합니다. 공유 split과 입력 특징 CSV로 재현해 비교한 배정은 공유 CV와 세 과제 모두 일치했습니다. 노트북 1~5는 공유 파일 0~4와 한 칸 차이입니다. 실제 입력·행 순서가 달라지면 배정을 재확인하세요.
-- Open-world 결과는 초반 패킷 방향 등 수집 방식 차이의 영향을 고려해 해석합니다.
-
-## 결과
+## Results
 
 - [과제별 결과 CSV](../../results/random_forest/)
-- [최초 실험 보고서](../../docs/reports/MLB_RF.md)
-- [추가 실험 1·2 보고서](../../docs/reports/MLB_RF_Experiment1_2.md)
-- [추가 실험 3·4·5 보고서](../../docs/reports/MLB_RF_Experiment3_4_5.md)
+- 보고서: [필수 실험](../../docs/reports/MLB_RF.md) · [실험 1·2](../../docs/reports/MLB_RF_Experiment1_2.md) · [실험 3·4·5](../../docs/reports/MLB_RF_Experiment3_4_5.md)

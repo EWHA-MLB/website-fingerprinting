@@ -131,7 +131,7 @@ jupyter notebook
 | **시드** | 분할·교차검증·모델 모두 42 |
 | **오류** | "저장소 안에서 실행해야 한다" → 저장소 전체를 clone한 뒤 실행 |
 
-> **SVM Extra credit**은 Linux·macOS 로컬이나 서버에서 실행합니다 (Windows·Colab 미지원). Results 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과입니다. → [실행 명령](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)
+> **SVM Extra credit**은 Linux·macOS 로컬이나 서버에서 실행합니다 (Windows·Colab 미지원). Results 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과입니다. → [실행 명령](extra_credit/README.md#svm)
 
 ---
 
