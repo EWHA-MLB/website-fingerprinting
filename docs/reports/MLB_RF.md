@@ -1,7 +1,5 @@
 # Random Forest 실험 결과
 
-> 출처: [노션 실험 보고서](https://app.notion.com/p/aa9949b9881283709110818858834a63)
->
 > 실행 출력 포함 노트북: [MLB_RF.ipynb](../../models/random_forest/MLB_RF.ipynb)
 
 데이터팀 특징 CSV(정보 6개 + 특징 110개)로 제안서의 필수 실험 ①②③과 추가 비교를 수행했습니다. 이번 실행 범위는 **누적 흐름 50개 지점·trim0**입니다.

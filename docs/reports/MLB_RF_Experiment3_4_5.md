@@ -1,7 +1,5 @@
 # RF 추가 실험 3·4·5 결과
 
-> 출처: [노션 실험 보고서](https://app.notion.com/p/421949b98812800c82edd4f4c15ba87e)
->
 > 실행 출력 포함 노트북: [MLB_RF_Experiment3_4_5.ipynb](../../models/random_forest/MLB_RF_Experiment3_4_5.ipynb)
 
 > **최종 test 결과 요약**
