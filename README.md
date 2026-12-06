@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧅 Website Fingerprinting on Tor
+# Website Fingerprinting on Tor
 
 **패킷의 방향과 시간만 보고, 사용자가 어떤 웹사이트에 접속했는지 맞힙니다.**
 
@@ -23,7 +23,6 @@
 | **모델** | Logistic Regression · SVM · Random Forest |
 | **최고 성능** | 95개 사이트 식별 **88.8%** (SVM + RF 앙상블) |
 
-> [!NOTE]
 > **데이터의 수집 흔적을 발견했습니다.** 7번째 패킷 방향 하나로 monitored와 unmonitored가 99.99% 구분됩니다. 그래서 Open-world 결과는 모델 간 비교로만 해석합니다. Results의 "데이터의 수집 흔적"을 펼쳐 보세요.
 
 <br>
@@ -79,7 +78,6 @@
 
 ## 🚀 How to Run
 
-> [!NOTE]
 > 노트북을 열고 **위에서 아래로 모두 실행**하면 됩니다. 경로 수정이나 Google Drive 연결은 필요 없습니다. 첫 셀이 저장소 위치를 찾아 경로를 자동으로 잡고, 데이터는 저장소에 모두 들어 있습니다.
 
 ---
@@ -118,7 +116,6 @@ jupyter notebook
 
 결과는 `results/{모델}/`에 저장됩니다.
 
-> [!NOTE]
 > **Ensemble은 LR·SVM·RF 노트북을 먼저 실행해야 합니다.** 앞 노트북이 만드는 확률 파일은 용량이 커서 저장소에 없습니다. Colab은 노트북마다 런타임이 따로라, Ensemble은 로컬 Jupyter에서 실행하는 것이 편합니다.
 >
 > 나머지(LR·SVM·RF·Extra credit)는 서로 독립적이라 어떤 순서로 실행해도 됩니다.
@@ -134,7 +131,6 @@ jupyter notebook
 | **시드** | 분할·교차검증·모델 모두 42 |
 | **오류** | "저장소 안에서 실행해야 한다" → 저장소 전체를 clone한 뒤 실행 |
 
-> [!NOTE]
 > **SVM Extra credit**은 Linux·macOS 로컬이나 서버에서 실행합니다 (Windows·Colab 미지원). Results 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과입니다. → [실행 명령](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)
 
 ---
@@ -161,7 +157,7 @@ jupyter notebook
 
 ## 🧪 Experimental Setup
 
-**Tasks**
+### Tasks
 
 | 과제 | 설명 | 클래스 |
 | :--- | :--- | :---: |
@@ -169,7 +165,7 @@ jupyter notebook
 | Open-world 이진 | 관심 사이트(monitored)인지 아닌지 | 2 |
 | Open-world 다중 | 95개 사이트 + 관심 밖(unmonitored) | 96 |
 
-**Features (110)**
+### Features (110)
 
 | 그룹 | g1 총량 | g2 송신 위치·구간 | g3 버스트 | g4 초반·후반 방향 | g5 시간 | g6 누적 흐름 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -177,7 +173,7 @@ jupyter notebook
 
 정의: [`features/공통 규칙 문서 정의.md`](features/공통%20규칙%20문서%20정의.md)
 
-**Settings**
+### Settings
 
 - **분할**: 학습 80 : 평가 20, 세 모델이 같은 파일 사용 ([`splits/`](splits/))
 - **튜닝**: 학습 데이터 안의 5-fold 교차검증으로만 선택
@@ -206,4 +202,4 @@ jupyter notebook
 | <img src="https://github.com/mirikim404.png" width="80"> | <img src="https://github.com/jasmin0202.png" width="80"> | <img src="https://github.com/arky02.png" width="80"> | <img src="https://github.com/Yangyoonseo27.png" width="80"> | <img src="https://github.com/kimyujin8575.png" width="80"> | <img src="https://github.com/angmang24.png" width="80"> |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | [김미리](https://github.com/mirikim404) | [김가영](https://github.com/jasmin0202) | [김기연](https://github.com/arky02) | [양윤서](https://github.com/Yangyoonseo27) | [김유진](https://github.com/kimyujin8575) | [김은규](https://github.com/angmang24) |
-| Model · LR, 앙상블 | Model · SVM | Model · RF | Data · 특징 추출 | Data · 특징 추출 | Data · 특징 추출 |
+| Model · LR | Model · SVM | Model · RF | Data · 특징 추출 | Data · 특징 추출 | Data · 특징 추출 |
