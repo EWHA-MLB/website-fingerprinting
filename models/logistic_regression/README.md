@@ -6,18 +6,18 @@
 
 | 파일 | 내용 | 실행 시간 (Colab CPU) |
 | --- | --- | --- |
-| `01_lr_main.ipynb` | 필수 실험 ①②③, 초반 제거 비교, 초반 패킷 방향 분석, 계수 해석, 오류 분석, 그룹 제거, 추가 실험 1(그룹 단독)·2(누적 흐름 해상도), 공통 fold·OOF/test 확률 저장, 실험 5(이진 임계값 분석) | 수 시간 (C 탐색 × 3과제, 그룹 제거) |
-| `02_lr_extra_credit.ipynb` | Extra credit: 일반·split·혼합 학습(A·B·C) × 빈 split 포함·제외, 방문 단위 평가 | 약 1시간 |
+| `MLB_LR.ipynb` | 필수 실험 ①②③, 초반 제거 비교, 초반 패킷 방향 분석, 계수 해석, 오류 분석, 그룹 제거, 추가 실험 1(그룹 단독)·2(누적 흐름 해상도), 공통 fold·OOF/test 확률 저장, 실험 5(이진 임계값 분석) | 수 시간 (C 탐색 × 3과제, 그룹 제거) |
+| `MLB_LR_ExtraCredit.ipynb` | Extra credit: 일반·split·혼합 학습(A·B·C) × 빈 split 포함·제외, 방문 단위 평가 | 약 1시간 |
 
-실험 6(soft voting 앙상블)은 세 모델의 확률 파일이 필요해서 `ensemble/MLB_Experiment6_Ensemble.ipynb`로 분리했다. `01_lr_main.ipynb`가 만든 `lr_oof_*.csv`, `lr_test_proba_*.csv`를 읽는다.
+실험 6(soft voting 앙상블)은 세 모델의 확률 파일이 필요해서 `ensemble/MLB_Experiment6_Ensemble.ipynb`로 분리했다. `MLB_LR.ipynb`가 만든 `lr_oof_*.csv`, `lr_test_proba_*.csv`를 읽는다.
 
 ### 실행
 
 1. 저장소 루트에서 `pip install -r requirements.txt`
-2. `01_lr_main.ipynb`를 위에서부터 실행한다. 경로는 첫 설정 셀이 저장소 기준으로 잡는다.
+2. `MLB_LR.ipynb`를 위에서부터 실행한다. 경로는 첫 설정 셀이 저장소 기준으로 잡는다.
    - 특징·분할 파일은 저장소에 있다.
    - 7-추가(초반 패킷 방향 비교)만 원본 pkl이 필요하다. `data/`에 없으면 그 셀은 건너뛴다.
-3. `02_lr_extra_credit.ipynb`는 `data/extra/features_extra_split_trim0.csv.gz`가 필요하다(루트 README의 데이터 준비 참고).
+3. `MLB_LR_ExtraCredit.ipynb`는 `data/extra/features_extra_split_trim0.csv.gz`가 필요하다(루트 README의 데이터 준비 참고).
 4. 결과가 이미 있으면 건너뛰는 셀이 있다(`SKIP_IF_EXISTS`). 처음부터 다시 계산하려면 `results/logistic_regression/`의 해당 파일을 지운다.
 
 ## 공통 설정
@@ -81,7 +81,7 @@ Closed-world, C=100 고정, 평가 3,800방문. 방문 정확도는 한 방문�
 
 ## 해석할 때 주의
 
-- **수치의 기준은 `lr_summary.csv`다.** `01_lr_main.ipynb`의 5번 셀(Open-world 이진)은 부분 재실행본이라 출력의 C 값(10)이 요약 파일(1000)과 다르다. C=10·100·1000의 CV 정확도가 사실상 같아(0.7810 전후) 결론에는 영향이 없다.
+- **수치의 기준은 `lr_summary.csv`다.** `MLB_LR.ipynb`의 5번 셀(Open-world 이진)은 부분 재실행본이라 출력의 C 값(10)이 요약 파일(1000)과 다르다. C=10·100·1000의 CV 정확도가 사실상 같아(0.7810 전후) 결론에는 영향이 없다.
 - **계수 크기로 그룹 중요도를 판단하지 않는다.** 계수 크기는 C 선택에 민감하다. 그룹 기여도는 그룹 제거·단독 학습 실험으로 판단한다.
 - **Open-world 결과는 수집 흔적의 영향을 받는다.** monitored 기록의 초반 패킷(인덱스 0~13) 방향 패턴이 unmonitored와 다르게 고정되어 있다. 특히 초반·후반 방향 그룹(g4) 3개만으로 이진 정확도 0.7268이 나온다(기준선 0.6552). Closed-world는 영향이 없다.
 - **초반 10개를 제거한 조건(trim10)의 정확도 상승(0.7745 → 0.8817)은 성능 향상이 아니다.** 제거 후 첫 패킷 방향 특징이 수집 흔적을 그대로 담게 되어 생긴 결과다.

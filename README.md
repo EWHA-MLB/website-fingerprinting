@@ -77,11 +77,15 @@ monitored 기록의 99.98%가 처음 14개 패킷(인덱스 0~13)의 방향 패�
 
 ## How to Run
 
-모든 노트북은 **저장소 안에서 위에서 아래로 실행(Run All)** 하면 됩니다. 경로를 고칠 필요가 없고, Google Drive 연결도 필요 없습니다. 각 노트북의 첫 코드 셀이 저장소 루트(`splits/` 폴더가 있는 위치)를 찾아 모든 입력·출력 경로를 잡습니다.
+노트북을 열고 **위에서 아래로 모두 실행**하면 됩니다.
+
+- 경로 수정, Google Drive 연결은 필요 없습니다.
+- 첫 코드 셀이 저장소 위치를 찾아 경로를 자동으로 잡습니다.
+- 데이터(특징 CSV, 분할 파일)는 저장소에 모두 들어 있습니다.
 
 ### 1. 환경 준비
 
-**방법 A. 로컬 Jupyter (전체 재현 권장)**
+**로컬 Jupyter** (전체 재현 권장)
 
 ```bash
 git clone https://github.com/EWHA-MLB/website-fingerprinting.git
@@ -90,54 +94,51 @@ python -m pip install -r requirements.txt notebook
 jupyter notebook
 ```
 
-- Python 3.10 이상, GPU 불필요
-- 브라우저에서 노트북을 열고 메뉴 **Kernel → Restart & Run All**
-- 데이터(특징 CSV, 분할 파일, extra credit 특징)는 저장소에 모두 들어 있어 추가로 받을 파일이 없습니다. `data/extra/`의 파일이 커서(약 79MB) ZIP 다운로드보다 `git clone`을 권장합니다.
+노트북을 연 뒤 **Kernel → Restart & Run All**을 누릅니다.
 
-**방법 B. Google Colab (노트북 하나씩 실행)**
+**Google Colab** (노트북 하나씩 실행)
 
-1. [colab.research.google.com](https://colab.research.google.com) → **파일 → 노트북 열기 → GitHub** 탭
-2. `EWHA-MLB/website-fingerprinting` 입력 → 실행할 노트북 선택
+1. **파일 → 노트북 열기 → GitHub** 탭
+2. `EWHA-MLB/website-fingerprinting` 입력 후 노트북 선택
 3. **런타임 → 런타임 유형 변경 → CPU**
-4. **런타임 → 모두 실행**. 첫 셀이 저장소를 `/content/website-fingerprinting`에 자동으로 내려받습니다.
-
-Colab은 노트북마다 런타임이 따로라, 다른 노트북이 만든 파일을 이어서 쓰는 단계(아래 표의 ③ 앙상블)는 로컬 Jupyter에서 실행하는 것이 편합니다.
+4. **런타임 → 모두 실행** (첫 셀이 저장소를 자동으로 내려받음)
 
 ### 2. 실행 순서
 
-| 단계 | 노트북 | 만드는 결과 |
+| 단계 | 노트북 | 결과 위치 |
 | :---: | :--- | :--- |
-| ① LR | [`models/logistic_regression/01_lr_main.ipynb`](models/logistic_regression/01_lr_main.ipynb) | `results/logistic_regression/` 요약 CSV, 앙상블용 확률 |
-| ① SVM | [`MLB_SVM_results`](models/svm/MLB_SVM_results.ipynb) → [`MLB_SVM_group_only_results`](models/svm/MLB_SVM_group_only_results.ipynb) → [`MLB_SVM_exp345_results`](models/svm/MLB_SVM_exp345_results.ipynb) | `results/svm/` |
-| ① RF | [`MLB_RF`](models/random_forest/MLB_RF.ipynb) → [`Experiment1`](models/random_forest/MLB_RF_Experiment1.ipynb) → [`Experiment2`](models/random_forest/MLB_RF_Experiment2.ipynb) → [`Experiment3_4_5`](models/random_forest/MLB_RF_Experiment3_4_5.ipynb) | `results/random_forest/`, 앙상블용 확률 |
-| ② | [`ensemble/MLB_SVM_probability.ipynb`](ensemble/MLB_SVM_probability.ipynb) | 앙상블용 SVM 확률 (`results/svm/`) |
-| ③ 앙상블 | [`ensemble/MLB_Experiment6_Ensemble.ipynb`](ensemble/MLB_Experiment6_Ensemble.ipynb) | `results/ensemble/` |
-| ④ Extra credit | [LR](models/logistic_regression/02_lr_extra_credit.ipynb) · [SVM](models/svm/MLB_SVM_extra.ipynb) · [RF](models/random_forest/MLB_RF_ExtraCredit.ipynb) | `results/{모델}/extra_credit/` |
+| ① LR | [필수·추가 실험](models/logistic_regression/MLB_LR.ipynb) | `results/logistic_regression/` |
+| ① SVM | [필수 실험](models/svm/MLB_SVM_results.ipynb) → [특징 그룹 단독](models/svm/MLB_SVM_group_only_results.ipynb) → [실험 3·4·5](models/svm/MLB_SVM_exp345_results.ipynb) | `results/svm/` |
+| ① RF | [필수 실험](models/random_forest/MLB_RF.ipynb) → [실험 1](models/random_forest/MLB_RF_Experiment1.ipynb) → [실험 2](models/random_forest/MLB_RF_Experiment2.ipynb) → [실험 3·4·5](models/random_forest/MLB_RF_Experiment3_4_5.ipynb) | `results/random_forest/` |
+| ② 앙상블 | [SVM 확률](ensemble/MLB_SVM_probability.ipynb) → [앙상블](ensemble/MLB_Experiment6_Ensemble.ipynb) | `results/ensemble/` |
+| ③ Extra credit | [LR](models/logistic_regression/MLB_LR_ExtraCredit.ipynb) · [SVM](models/svm/MLB_SVM_extra.ipynb) · [RF](models/random_forest/MLB_RF_ExtraCredit.ipynb) | `results/{모델}/extra_credit/` |
 
-- ①의 세 모델과 ④는 서로 독립적이라 어떤 순서로 실행해도 됩니다.
-- ③ 앙상블은 ① LR, ① RF의 `Experiment3_4_5`, ②가 만든 확률 파일이 있어야 합니다. 노트북 첫 부분의 입력 확인 표에서 세 모델 파일이 모두 있는지 확인할 수 있습니다.
-- 확률 파일은 용량이 커서 저장소에 올리지 않았습니다. ③을 실행하려면 ①·②를 먼저 실행해야 합니다.
-- 모델별 세부 설정과 실행 시간은 각 폴더의 README에 있습니다: [LR](models/logistic_regression/README.md) · [RF](models/random_forest/README.md) · [앙상블](ensemble/README.md) · [Extra credit](extra_credit/README.md)
+- ①의 세 모델과 ③은 순서와 상관없이 실행할 수 있습니다.
+- ② 앙상블은 ①의 LR·RF 확률 파일이 있어야 합니다. 확률 파일은 용량이 커서 저장소에 없으니 ①을 먼저 실행합니다.
+- Colab은 노트북마다 런타임이 따로라, ②는 로컬 Jupyter에서 실행하는 것이 편합니다.
+- 모델별 설정: [LR](models/logistic_regression/README.md) · [RF](models/random_forest/README.md) · [앙상블](ensemble/README.md) · [Extra credit](extra_credit/README.md)
 
-### 3. 실행할 때 알아둘 점
+### 3. 참고
 
-- **실행 시간**: 하이퍼파라미터를 교차검증으로 고르는 노트북은 오래 걸립니다. 예를 들어 LR `01_lr_main`은 Colab CPU에서 수 시간, LR `02_lr_extra_credit`은 약 1시간이 걸립니다.
-- **이미 계산한 결과 건너뛰기**: `SKIP_IF_EXISTS = True`인 노트북(LR, SVM 확률·extra credit)은 결과 파일이 있으면 그 단계를 다시 계산하지 않습니다. 처음부터 다시 계산하려면 설정 셀에서 `False`로 바꿉니다.
-- **SVM Extra credit**: Linux·macOS의 로컬 Jupyter나 서버에서 실행합니다. Windows에서 지원하지 않는 모듈(`fcntl`)을 쓰고, 학습량이 커서 Colab 무료 런타임에는 맞지 않습니다. 기본값은 학습 방문 30% 샘플링이고, 위 표의 100% 결과는 환경 변수 `EC_CLOSED_FRAC=1`로 실행한 값입니다. 실행 명령은 [Extra credit 안내](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)에 있습니다.
-- **재현성**: 분할·교차검증·모델의 난수 시드는 모두 42로 고정했습니다.
-- **`FileNotFoundError: 저장소 안에서 실행해야 한다`**: 노트북 파일만 따로 내려받아 실행한 경우입니다. 저장소 전체를 clone한 뒤 그 안에서 노트북을 엽니다.
+| 항목 | 내용 |
+| :--- | :--- |
+| 실행 시간 | 교차검증 탐색이 있는 노트북은 오래 걸림 (예: LR 필수·추가 실험은 Colab CPU 수 시간) |
+| 결과 재사용 | `SKIP_IF_EXISTS = True`이면 저장된 결과를 다시 계산하지 않음. 새로 계산하려면 `False` |
+| SVM Extra credit | Linux·macOS 로컬 또는 서버에서 실행 (Windows·Colab 미지원). README 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과 ([실행 명령](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)) |
+| 시드 | 분할·교차검증·모델 모두 42 |
+| `저장소 안에서 실행해야 한다` 오류 | 노트북 파일만 따로 받은 경우. 저장소 전체를 clone한 뒤 실행 |
 
-### 4. 원본 데이터부터 다시 만들 때 (선택)
+### 4. 원본 데이터부터 다시 만들기 (선택)
 
-특징 CSV와 분할 파일은 저장소에 있으므로 이 단계 없이 위 실험을 모두 실행할 수 있습니다.
+특징 CSV와 분할 파일이 저장소에 있으므로 이 단계 없이도 위 실험을 모두 실행할 수 있습니다.
 
-| 작업 | 준비할 파일 | 노트북 |
-| --- | --- | --- |
-| 메인 특징 재추출 | 수업 제공 `mon_standard.pkl`, `unmon_standard10.pkl` → `data/` | [`features/기본 실험/feature_extraction.ipynb`](features/기본%20실험/feature_extraction.ipynb) |
-| Extra credit 특징 재추출 | 수업 제공 `mon.zip`, `unmon.zip` → `data/extra_raw/` | [`features/extra_credit/`](features/extra_credit/) |
-| Extra credit 공통 분할 확인 | 없음 | [`extra_credit/make_extra_split.ipynb`](extra_credit/make_extra_split.ipynb) |
+| 작업 | 준비 파일 | 노트북 |
+| :--- | :--- | :--- |
+| 메인 특징 추출 | `mon_standard.pkl`, `unmon_standard10.pkl` → `data/` | [특징 추출](features/기본%20실험/feature_extraction.ipynb) |
+| Extra credit 특징 추출 | `mon.zip`, `unmon.zip` → `data/extra_raw/` | [Extra credit 특징 추출](features/extra_credit/) |
+| Extra credit 분할 확인 | 없음 | [공통 분할](extra_credit/make_extra_split.ipynb) |
 
-원본 파일 형식과 위치는 [`data/README.md`](data/README.md)에 있습니다.
+원본 파일 형식: [`data/README.md`](data/README.md)
 
 ## Repository Structure
 
