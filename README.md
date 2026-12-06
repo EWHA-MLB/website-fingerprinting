@@ -7,14 +7,17 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6+-F7931E?logo=scikitlearn&logoColor=white)
 ![Colab](https://img.shields.io/badge/Google%20Colab-CPU-F9AB00?logo=googlecolab&logoColor=white)
+[![Notion](https://img.shields.io/badge/Notion-Workspace-000000?logo=notion&logoColor=white)](https://app.notion.com/p/MLB-429d26b15166835aa8f3012bce53b0a2)
 
 이화여자대학교 기계학습(2026-2) 팀 프로젝트 · **Team MLB**
+
+회의록 · 일정 · 실험 보고서는 [Notion 워크스페이스](https://app.notion.com/p/MLB-429d26b15166835aa8f3012bce53b0a2)에서 관리했습니다.
 
 </div>
 
 <br>
 
-## 📌 Overview
+## 🔍 Overview
 
 | | |
 | :--- | :--- |
@@ -197,7 +200,7 @@ jupyter notebook
 
 <br>
 
-## 👥 Team
+## 🤝 Team
 
 | <img src="https://github.com/mirikim404.png" width="80"> | <img src="https://github.com/jasmin0202.png" width="80"> | <img src="https://github.com/arky02.png" width="80"> | <img src="https://github.com/Yangyoonseo27.png" width="80"> | <img src="https://github.com/kimyujin8575.png" width="80"> | <img src="https://github.com/angmang24.png" width="80"> |
 | :---: | :---: | :---: | :---: | :---: | :---: |
