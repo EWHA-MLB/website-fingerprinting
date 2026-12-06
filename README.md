@@ -199,6 +199,8 @@ jupyter notebook
 
 ## 👥 Team
 
+프로젝트는 [Notion 워크스페이스](https://app.notion.com/p/MLB-429d26b15166835aa8f3012bce53b0a2)에서 회의록, 일정, 실험 보고서로 관리했습니다.
+
 | <img src="https://github.com/mirikim404.png" width="80"> | <img src="https://github.com/jasmin0202.png" width="80"> | <img src="https://github.com/arky02.png" width="80"> | <img src="https://github.com/Yangyoonseo27.png" width="80"> | <img src="https://github.com/kimyujin8575.png" width="80"> | <img src="https://github.com/angmang24.png" width="80"> |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | [김미리](https://github.com/mirikim404) | [김가영](https://github.com/jasmin0202) | [김기연](https://github.com/arky02) | [양윤서](https://github.com/Yangyoonseo27) | [김유진](https://github.com/kimyujin8575) | [김은규](https://github.com/angmang24) |
