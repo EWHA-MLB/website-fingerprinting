@@ -18,10 +18,10 @@
 
 | | |
 | :--- | :--- |
-| 🎯 **목표** | Tor 트래픽에서 접속한 웹사이트 식별 |
-| 🧩 **특징** | 트래픽 기록에서 직접 설계한 110개 |
-| 🤖 **모델** | Logistic Regression · SVM · Random Forest |
-| 🏆 **최고 성능** | 95개 사이트 식별 **88.8%** (SVM + RF 앙상블) |
+| **목표** | Tor 트래픽에서 접속한 웹사이트 식별 |
+| **특징** | 트래픽 기록에서 직접 설계한 110개 |
+| **모델** | Logistic Regression · SVM · Random Forest |
+| **최고 성능** | 95개 사이트 식별 **88.8%** (SVM + RF 앙상블) |
 
 > [!NOTE]
 > **데이터의 수집 흔적을 발견했습니다.** 7번째 패킷 방향 하나로 monitored와 unmonitored가 99.99% 구분됩니다. 그래서 Open-world 결과는 모델 간 비교로만 해석합니다. 아래 결과의 "데이터의 수집 흔적"을 펼쳐 보세요.
@@ -38,14 +38,14 @@
 | Logistic Regression | 0.6884 | 0.7745 | 0.6343 |
 | SVM | 0.8521 | 0.8984 | 0.8384 |
 | Random Forest | 0.8600 | 0.9031 | 0.8312 |
-| 🏆 **SVM + RF 앙상블** | **0.8876** | **0.9145** | **0.8564** |
+| **SVM + RF 앙상블** | **0.8876** | **0.9145** | **0.8564** |
 
 - **기준선**: 무작위(Closed), 전부 mon(이진), 전부 unmon(다중)으로 답한 정확도
 - **앙상블**: 두 모델의 확률을 1:1로 평균 (soft voting)
 - 모델별 자세한 결과: [`docs/reports/`](docs/reports/)
 
 <details>
-<summary><b>🛡️ Extra credit: 트래픽 분할 방어 (TrafficSliver)</b></summary>
+<summary><b>Extra credit: 트래픽 분할 방어 (TrafficSliver)</b></summary>
 <br>
 
 한 번의 방문을 5개 경로로 나눈 트래픽에서 Closed-world를 평가했습니다.
@@ -64,7 +64,7 @@
 </details>
 
 <details>
-<summary><b>🔍 데이터의 수집 흔적</b></summary>
+<summary><b>데이터의 수집 흔적</b></summary>
 <br>
 
 - monitored 기록의 99.98%가 처음 14개 패킷의 방향 패턴을 공유합니다.
@@ -84,7 +84,7 @@
 
 ### 1️⃣ 환경 준비
 
-**💻 로컬 Jupyter** (전체 재현 권장)
+**로컬 Jupyter** (전체 재현 권장)
 
 ```bash
 git clone https://github.com/EWHA-MLB/website-fingerprinting.git
@@ -95,7 +95,7 @@ jupyter notebook
 
 노트북을 열고 **Kernel → Restart & Run All**
 
-**☁️ Google Colab** (노트북 하나씩)
+**Google Colab** (노트북 하나씩)
 
 1. **파일 → 노트북 열기 → GitHub** 탭
 2. `EWHA-MLB/website-fingerprinting` 입력 후 노트북 선택
@@ -121,16 +121,16 @@ jupyter notebook
 
 | | |
 | :--- | :--- |
-| ⏱️ **실행 시간** | 교차검증 탐색이 있는 노트북은 오래 걸립니다 (LR 필수·추가 실험: Colab CPU 수 시간) |
-| ♻️ **결과 재사용** | `SKIP_IF_EXISTS = True`면 저장된 결과는 다시 계산하지 않습니다 |
-| 🎲 **시드** | 분할·교차검증·모델 모두 42 |
-| ❗ **오류** | "저장소 안에서 실행해야 한다" → 저장소 전체를 clone한 뒤 실행 |
+| **실행 시간** | 교차검증 탐색이 있는 노트북은 오래 걸립니다 (LR 필수·추가 실험: Colab CPU 수 시간) |
+| **결과 재사용** | `SKIP_IF_EXISTS = True`면 저장된 결과는 다시 계산하지 않습니다 |
+| **시드** | 분할·교차검증·모델 모두 42 |
+| **오류** | "저장소 안에서 실행해야 한다" → 저장소 전체를 clone한 뒤 실행 |
 
 > [!WARNING]
 > **SVM Extra credit**은 Linux·macOS 로컬이나 서버에서 실행합니다 (Windows·Colab 미지원). 위 표의 값은 `EC_CLOSED_FRAC=1`로 실행한 결과입니다. → [실행 명령](extra_credit/README.md#svm-modelssvmmlb_svm_extraipynb)
 
 <details>
-<summary><b>📦 원본 데이터부터 다시 만들기 (선택)</b></summary>
+<summary><b>원본 데이터부터 다시 만들기 (선택)</b></summary>
 <br>
 
 특징 CSV와 분할 파일이 저장소에 있으므로, 이 단계 없이도 모든 실험을 실행할 수 있습니다.
@@ -194,4 +194,4 @@ jupyter notebook
 | <img src="https://github.com/mirikim404.png" width="80"> | <img src="https://github.com/jasmin0202.png" width="80"> | <img src="https://github.com/arky02.png" width="80"> | <img src="https://github.com/Yangyoonseo27.png" width="80"> | <img src="https://github.com/kimyujin8575.png" width="80"> | <img src="https://github.com/angmang24.png" width="80"> |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | [김미리](https://github.com/mirikim404) | [김가영](https://github.com/jasmin0202) | [김기연](https://github.com/arky02) | [양윤서](https://github.com/Yangyoonseo27) | [김유진](https://github.com/kimyujin8575) | [김은규](https://github.com/angmang24) |
-| 🤖 LR · 앙상블 | 🤖 SVM | 🤖 RF | 🧩 특징 추출 | 🧩 특징 추출 | 🧩 특징 추출 |
+| Model · LR, 앙상블 | Model · SVM | Model · RF | Data · 특징 추출 | Data · 특징 추출 | Data · 특징 추출 |
